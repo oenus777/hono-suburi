@@ -3,8 +3,12 @@ import { Hono } from 'hono'
 
 const app = new Hono()
 
-app.get('/', (c) => {
-  return c.text('Hello Hono!')
+// app.get('/', (c) => {
+//   return c.text('Hello Hono!')
+// })
+
+app.get('/', () => {
+  return new Response('Good morning!')
 })
 
 app.get('/api/hello', (c) => {
