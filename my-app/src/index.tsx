@@ -26,6 +26,20 @@ app.delete('/posts/:id', (c) =>
   c.text(`${c.req.param('id')} is deleted!`)
 )
 
+const View = () => {
+  return (
+    <html>
+      <body>
+        <h1>Hello Hono!</h1>
+      </body>
+    </html>
+  )
+}
+
+app.get('/page', (c) => {
+  return c.html(<View />)
+})
+
 serve({
   fetch: app.fetch,
   port: 3000
